@@ -1,0 +1,112 @@
+<main class="pagina-login">
+
+    <div class="container-login">
+
+        <aside class="painel-azul">
+
+            <h1>Monivah</h1>
+            <p>Monitoria Acadêmica</p>
+
+            <div class="frase">
+
+                @if (perfil === 'ALUNO') {
+                Estude.<br>
+                Pratique.<br>
+                Evolua.
+                } @else {
+                Acompanhe.<br>
+                Oriente.<br>
+                Ajude a evoluir.
+                }
+
+            </div>
+
+        </aside>
+
+        <section class="area-login">
+
+            <div class="formulario-login">
+
+                <h2>
+                    Entrar como {{ perfil === 'ALUNO' ? 'aluno' : 'monitor' }}
+                </h2>
+
+                <p class="subtitulo">
+                    Use seu e-mail institucional e senha.
+                </p>
+
+                <form [formGroup]="formulario" (ngSubmit)="entrar()">
+
+                    <div class="campo">
+
+                        <label for="email">
+                            E-mail institucional
+                        </label>
+
+                        <input id="email" type="email" formControlName="email" autocomplete="username"
+                            placeholder="Digite seu e-mail institucional">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="senha">Senha</label>
+
+                        <input id="senha" type="password" formControlName="senha" autocomplete="current-password"
+                            placeholder="Digite sua senha">
+
+                    </div>
+
+                    <button type="submit">
+                        ENTRAR
+                    </button>
+
+                </form>
+
+                @if (mensagem) {
+                <p class="mensagem" role="status">
+                    {{ mensagem }}
+                </p>
+                }
+
+                <div class="primeiro-acesso">
+
+                    @if (perfil === 'ALUNO') {
+
+                    <strong>Primeiro acesso:</strong>
+                    use a senha temporária enviada pelo monitor.
+
+                    } @else {
+
+                    <strong>Primeiro acesso?</strong>
+                    <p>Complete seu cadastro de monitor.</p>
+
+                    }
+
+                </div>
+
+                <div class="trocar-perfil">
+
+                    @if (perfil === 'ALUNO') {
+
+                    <a routerLink="/login/monitor">
+                        Entrar como monitor
+                    </a>
+
+                    } @else {
+
+                    <a routerLink="/login/aluno">
+                        Entrar como aluno
+                    </a>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>

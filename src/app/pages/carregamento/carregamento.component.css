@@ -1,0 +1,56 @@
+.carregamento {
+    min-height: 100vh;
+    background-color: #1769e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+}
+
+.conteudo {
+    text-align: center;
+}
+
+h1 {
+    font-size: 64px;
+    font-weight: 700;
+    margin: 0;
+}
+
+p {
+    font-size: 22px;
+    color: #dce9ff;
+    margin: 10px 0 50px;
+}
+
+.barra-carregamento {
+    width: 240px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto 15px;
+}
+
+.progresso {
+    width: 40%;
+    height: 100%;
+    background-color: white;
+    border-radius: 10px;
+    animation: carregar 1s infinite alternate;
+}
+
+span {
+    font-size: 14px;
+}
+
+@keyframes carregar {
+    from {
+        transform: translateX(0%);
+    }
+
+    to {
+        transform: translateX(150%);
+    }
+}
